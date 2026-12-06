@@ -76,6 +76,12 @@ section{margin-bottom:46px}
   width:22px;height:22px;border-radius:7px;background:var(--blue);color:#fff;
   font-size:12.5px;font-weight:800;
 }
+.sec-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 9px;border-radius:999px;background:var(--gold-soft);
+  border:1px solid #f1dfae;color:var(--gold);
+  font-size:11.5px;font-weight:800;letter-spacing:.06em;
+}
 h2{margin:0;font-size:19.5px;line-height:1.45;letter-spacing:-.02em;color:var(--ink);font-weight:800}
 .sec-sub{margin:8px 0 18px;font-size:14px;color:var(--muted)}
 
@@ -379,6 +385,29 @@ footer{
     <p class="tip">※ 각 사이트의 가입 혜택·출금 조건은 시점에 따라 달라질 수 있으니 가입 화면에서 한 번만 확인해 주세요.</p>
   </section>
 
+  <!-- BONUS -->
+  <section id="bonus">
+    <div class="sec-head">
+      <span class="sec-badge">BONUS</span>
+      <h2>공공·지자체 경품 이벤트 자동 탐색 프롬프트</h2>
+    </div>
+    <p class="sec-sub">설문 루틴 세팅 끝나셨으면 이것도 같이 돌려 보세요. 매일 11시에 경품·기프티콘 주는 공공 이벤트만 골라 응모해 주는 추가 보너스 프롬프트입니다.</p>
+
+    <div class="prompt-box">
+      <div class="prompt-bar">
+        <span class="ttl">BONUS PROMPT</span>
+        <button class="copy-btn" id="bonusCopyBtn" type="button">보너스 프롬프트 복사</button>
+      </div>
+<pre id="bonusPrompt">[추가 보너스] 내 전용 '공공·지자체 경품 이벤트 자동 루틴'도 세팅해 줘.
+
+매일 오전 11시 정기 스케줄로 등록해서 공공기관·지자체·공기업이 여는 만족도 조사, 퀴즈, 설문 경품 이벤트를 찾아 웹 폼·퀴즈 위주로 응모해 줘.
+(단, SNS 팔로우·공유 필수 이벤트와 마케팅·광고 수신 필수 이벤트는 제외해 줘)
+
+응모가 끝난 건 당첨 발표일까지 함께 정리해서 보여 주고, 발표일마다 당첨 여부도 확인해 줘!</pre>
+    </div>
+    <div class="copy-hint" id="bonusHint"></div>
+  </section>
+
 </main>
 
 <footer class="wrap">
@@ -388,10 +417,6 @@ footer{
 
 <script>
 (function(){
-  var btn = document.getElementById('copyBtn');
-  var hint = document.getElementById('hint');
-  var pre = document.getElementById('prompt');
-
   function legacyCopy(text){
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -410,20 +435,6 @@ footer{
     return ok;
   }
 
-  function flash(msg, good){
-    hint.textContent = msg;
-    hint.style.color = good ? '#16a34a' : '#b45309';
-    if (good){
-      btn.textContent = '복사 완료 ✓';
-      btn.classList.add('done');
-      setTimeout(function(){
-        btn.textContent = '프롬프트 복사';
-        btn.classList.remove('done');
-      }, 2200);
-    }
-    setTimeout(function(){ if(hint.textContent === msg) hint.textContent = ''; }, 4000);
-  }
-
   function copyText(text, done){
     if (navigator.clipboard && window.isSecureContext){
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){
@@ -434,10 +445,49 @@ footer{
     }
   }
 
-  btn.addEventListener('click', function(){
-    copyText(pre.textContent.trim(), function(ok){
-      flash(ok ? '프롬프트를 복사했습니다. 피클 대화창에 붙여 넣어 주세요.' : '복사가 막혔습니다. 프롬프트를 길게 눌러 전체 선택 후 복사해 주세요.', ok);
+  function bindCopy(opts){
+    var btn = document.getElementById(opts.btnId);
+    var hint = document.getElementById(opts.hintId);
+    var pre = document.getElementById(opts.preId);
+    if (!btn || !hint || !pre) return;
+
+    function flash(msg, good){
+      hint.textContent = msg;
+      hint.style.color = good ? '#16a34a' : '#b45309';
+      if (good){
+        btn.textContent = '복사 완료 ✓';
+        btn.classList.add('done');
+        setTimeout(function(){
+          btn.textContent = opts.label;
+          btn.classList.remove('done');
+        }, 2200);
+      }
+      setTimeout(function(){ if(hint.textContent === msg) hint.textContent = ''; }, 4000);
+    }
+
+    btn.addEventListener('click', function(){
+      copyText(pre.textContent.trim(), function(ok){
+        flash(ok ? opts.okMsg : opts.failMsg, ok);
+      });
     });
+  }
+
+  bindCopy({
+    btnId: 'copyBtn',
+    hintId: 'hint',
+    preId: 'prompt',
+    label: '프롬프트 복사',
+    okMsg: '프롬프트를 복사했습니다. 피클 대화창에 붙여 넣어 주세요.',
+    failMsg: '복사가 막혔습니다. 프롬프트를 길게 눌러 전체 선택 후 복사해 주세요.'
+  });
+
+  bindCopy({
+    btnId: 'bonusCopyBtn',
+    hintId: 'bonusHint',
+    preId: 'bonusPrompt',
+    label: '보너스 프롬프트 복사',
+    okMsg: '보너스 프롬프트를 복사했습니다. 피클 대화창에 붙여 넣어 주세요.',
+    failMsg: '복사가 막혔습니다. 프롬프트를 길게 눌러 전체 선택 후 복사해 주세요.'
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.mini-copy'), function(el){
