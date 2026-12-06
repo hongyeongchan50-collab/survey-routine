@@ -135,43 +135,6 @@ pre#prompt,pre#bonusPrompt{
 }
 .copy-hint{margin:10px 2px 0;font-size:12.5px;color:var(--muted);text-align:right;min-height:18px}
 
-/* ---------- referrer ---------- */
-.ref-intro{
-  background:var(--card);border:1px solid var(--blue-line);border-radius:14px;
-  padding:16px 16px 15px;font-size:14px;line-height:1.68;color:var(--body);
-  margin-bottom:14px;
-}
-.ref-intro b{color:var(--ink)}
-.ref-list{display:flex;flex-direction:column;gap:10px}
-.ref{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:14px 16px;
-}
-.ref .row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ref .nm{font-size:15px;font-weight:700;color:var(--ink)}
-.ref .benefit{margin-top:4px;font-size:13px;color:var(--blue-dark);font-weight:600}
-.code-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.code{
-  font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
-  background:#f1f5fb;border:1px dashed #c9d7ee;border-radius:8px;
-  padding:5px 10px;letter-spacing:.02em;
-}
-.code .lbl{font-weight:500;color:var(--muted);font-size:12px;margin-right:5px}
-.go{
-  display:inline-block;text-decoration:none;font-size:13px;font-weight:700;
-  background:var(--blue);color:#fff;border-radius:9px;padding:8px 14px;
-  margin-left:auto;white-space:nowrap;
-}
-.go:hover{background:var(--blue-dark)}
-.mini-copy{
-  appearance:none;border:1px solid var(--blue-line);background:#fff;color:var(--blue-dark);
-  font-family:inherit;font-size:12px;font-weight:700;border-radius:8px;
-  padding:5px 9px;cursor:pointer;
-}
-.mini-copy:active{transform:scale(.97)}
-.tip{
-  margin:18px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65;
-}
 footer{
   border-top:1px solid var(--line);margin-top:8px;padding:22px 0 40px;
   font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7;
@@ -273,7 +236,7 @@ footer{
     <p class="sec-sub">아래 버튼 한 번 누르고, 본인 피클 대화창에 붙여 넣기만 하면 됩니다.</p>
 
     <div class="pr-note">
-      프롬프트에 추천인 코드가 포함되어 있어 가입 시 추가 보너스 포인트를 같이 받으실 수 있습니다.
+      프롬프트에 제 추천인 코드가 포함되어 있어요. 코드로 가입하시면 추가 보너스 포인트(200~2,000원)를 같이 받으실 수 있고, 저한테도 큰 힘이 됩니다!
     </div>
 
     <div class="prompt-box">
@@ -315,74 +278,6 @@ footer{
 지금 바로 가입 시작하고, 본인인증이 필요한 부분부터 알려 줘!</pre>
     </div>
     <div class="copy-hint" id="hint"></div>
-  </section>
-
-  <!-- 3 -->
-  <section id="ref">
-    <div class="sec-head"><span class="sec-no">3</span><h2>추천인 코드 &amp; 가입자 추가 포인트</h2></div>
-
-    <div class="ref-intro">
-      혹시 가입하실 때 추천인 코드가 필요하시면 제 코드를 써 주시면 큰 힘이 됩니다! 제 코드로 가입하시면 추가 가입 포인트도 같이 받으실 수 있어요.
-    </div>
-
-    <div class="ref-list">
-
-      <div class="ref">
-        <div class="row1"><span class="nm">엠브레인 패널파워</span></div>
-        <div class="benefit">가입자 500원 + 웰컴스탬프 최대 2,000원 · 정보입력 3/4단계 '추천인 ID' 칸에 입력</div>
-        <div class="code-row">
-          <span class="code"><span class="lbl">추천인</span>suho1102<button class="mini-copy" data-copy="suho1102" type="button">복사</button></span>
-          <a class="go" href="https://go.panel.co.kr/rc/lnWjOP5W7P" target="_blank" rel="noopener">가입하기</a>
-        </div>
-      </div>
-
-      <div class="ref">
-        <div class="row1"><span class="nm">패널나우</span></div>
-        <div class="benefit">가입자 300P + 수익 1%</div>
-        <div class="code-row">
-          <span class="code"><span class="lbl">추천코드</span>8EJK7R7o<button class="mini-copy" data-copy="8EJK7R7o" type="button">복사</button></span>
-          <a class="go" href="https://www.panelnow.co.kr/invitation?code=8EJK7R7o" target="_blank" rel="noopener">가입하기</a>
-        </div>
-      </div>
-
-      <div class="ref">
-        <div class="row1"><span class="nm">한국갤럽</span></div>
-        <div class="benefit">패널 가입 후 설문 참여로 포인트 적립 · 개인정보 입력 화면 '추천인' 칸에 입력</div>
-        <div class="code-row">
-          <span class="code"><span class="lbl">추천인</span>picknote26<button class="mini-copy" data-copy="picknote26" type="button">복사</button></span>
-          <a class="go" href="https://panel.gallup.co.kr/gate/panel/F104.aspx" target="_blank" rel="noopener">가입하기</a>
-        </div>
-      </div>
-
-      <div class="ref">
-        <div class="row1"><span class="nm">헤이폴</span></div>
-        <div class="benefit">가입자 200P · 가입 화면 '[선택] 추천인 코드' 칸에 입력 후 확인</div>
-        <div class="code-row">
-          <span class="code"><span class="lbl">추천코드</span>bLjGg1Q<button class="mini-copy" data-copy="bLjGg1Q" type="button">복사</button></span>
-          <a class="go" href="https://www.heypoll.co.kr/sign-up" target="_blank" rel="noopener">가입하기</a>
-        </div>
-      </div>
-
-      <div class="ref">
-        <div class="row1"><span class="nm">스마트패널</span></div>
-        <div class="benefit">추천 링크로 가입하면 300P 즉시 지급(사이트 배너 기준)</div>
-        <div class="code-row">
-          <a class="go" href="https://new.smartpanel.kr/login/useterm?recom_id=B%2FJL%2BJnGWvv33%2BcVI0zLoA%3D%3D" target="_blank" rel="noopener">추천 링크로 가입하기</a>
-        </div>
-      </div>
-
-      <div class="ref">
-        <div class="row1"><span class="nm">두잇서베이</span></div>
-        <div class="benefit">가입 후 첫 설문 시 300P</div>
-        <div class="code-row">
-          <span class="code"><span class="lbl">추천코드</span>picknote26<button class="mini-copy" data-copy="picknote26" type="button">복사</button></span>
-          <a class="go" href="http://dooit.co.kr/banner/ref/picknote26" target="_blank" rel="noopener">가입하기</a>
-        </div>
-      </div>
-
-    </div>
-
-    <p class="tip">※ 각 사이트의 가입 혜택·출금 조건은 시점에 따라 달라질 수 있으니 가입 화면에서 한 번만 확인해 주세요.</p>
   </section>
 
   <!-- BONUS -->
@@ -490,16 +385,6 @@ footer{
     failMsg: '복사가 막혔습니다. 프롬프트를 길게 눌러 전체 선택 후 복사해 주세요.'
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll('.mini-copy'), function(el){
-    el.addEventListener('click', function(){
-      var v = el.getAttribute('data-copy');
-      copyText(v, function(ok){
-        var old = el.textContent;
-        el.textContent = ok ? '복사됨' : '실패';
-        setTimeout(function(){ el.textContent = old; }, 1600);
-      });
-    });
-  });
 })();
 </script>
 </body>
